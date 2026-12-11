@@ -1,6 +1,6 @@
 # workspace
 
-This is a ubuntu25 workspace.
+This is a Debian 13 (trixie) workspace.
 
 Preparation:
 
@@ -8,10 +8,15 @@ Preparation:
 
 ## On the host system
 
-Build the VM:
+Build the VM (downloads the Debian netinst ISO, creates a 40G qcow2 image and starts the installer):
 
 	make build
-	
+
+In the installer:
+
+* leave the root password empty, so your user gets `sudo`
+* in the software selection untick the desktop environment and tick `SSH server`
+
 Run the VM:
 
 	./workspace
@@ -40,9 +45,21 @@ Alternatively, connect with a common terminal type:
 
 ## On the guest system
 
-Install ssh server:
+Install ssh server (not needed if `SSH server` was selected in the installer):
 
     sudo apt install openssh-server
+
+Then install the software and initialize the workspace:
+
+    ./01_install-software.sh
+    ./02_initialize-workspace.sh
+
+### Keep the image small
+
+The VM disk is attached with `discard=unmap`. The guest returns free blocks to the host when it runs `fstrim`.
+`01_install-software.sh` enables the weekly `fstrim.timer`. To trim by hand:
+
+    sudo fstrim -av
 
 ## Hot Keys
 
