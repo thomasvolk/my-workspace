@@ -57,8 +57,14 @@ if [ ! -d $HOME/git/my-neovim-config ]; then
 fi
 
 # software
-pip install 'python-lsp-server[all]' pylint
-pip install uv
+# Debian marks system Python as externally managed (PEP 668): use pipx instead of pip
+pipx ensurepath
+export PATH="$HOME/.local/bin:$PATH"
+pipx install 'python-lsp-server[all]'
+pipx inject python-lsp-server pylint
+pipx install uv
+# global npm packages go to the home directory, so no sudo is needed
+npm config set prefix "$HOME/.local"
 npm install -g @github/copilot-language-server
 npm install -g tree-sitter-cli
 npm i -g bash-language-server

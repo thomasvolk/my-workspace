@@ -1,6 +1,6 @@
 # workspace
 
-This is a ubuntu25 workspace.
+This is a Debian 13 (trixie) workspace.
 
 Preparation:
 
@@ -8,10 +8,15 @@ Preparation:
 
 ## On the host system
 
-Build the VM:
+Build the VM (downloads the Debian netinst ISO, creates a 40G qcow2 image and starts the installer):
 
 	make build
-	
+
+In the installer:
+
+* leave the root password empty, so your user gets `sudo`
+* in the software selection untick the desktop environment and tick `SSH server`
+
 Run the VM:
 
 	./workspace
@@ -38,11 +43,49 @@ Alternatively, connect with a common terminal type:
 
     TERM=xterm-256color ssh <username>@localhost -p 2222
 
+### Screen resolution
+
+`workspace` starts the VM with a 1920x1080 virtio-gpu display (`xres`/`yres`) and scales the window to fit (`zoom-to-fit=on`).
+The guest console needs to use that resolution too. Run this once in the VM:
+
+    sudo sed -i 's/^#\?GRUB_GFXMODE=.*/GRUB_GFXMODE=1920x1080/' /etc/default/grub
+    echo 'GRUB_GFXPAYLOAD_LINUX=keep' | sudo tee -a /etc/default/grub
+    sudo sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT="\(.*\)"/GRUB_CMDLINE_LINUX_DEFAULT="\1 video=1920x1080"/' /etc/default/grub
+    sudo update-grub
+    sudo reboot
+
+If the text is too small, run `sudo dpkg-reconfigure console-setup` and choose a larger font.
+To use another resolution, change `xres`/`yres` in `workspace` and the values above.
+
+### Headless mode
+
+`./workspace-headless` starts the VM without a window. Use `./login.sh` to connect.
+Press `ctrl+a x` to stop QEMU.
+
 ## On the guest system
 
-Install ssh server:
+Add your user to the `sudo` group (not needed if the root password was left empty in the installer).
+Log in as root (`su -`) and run:
+
+    usermod -aG sudo <username>
+
+Then log out and in again, so the group change takes effect.
+
+Install ssh server (not needed if `SSH server` was selected in the installer):
 
     sudo apt install openssh-server
+
+Then install the software and initialize the workspace:
+
+    ./01_install-software.sh
+    ./02_initialize-workspace.sh
+
+### Keep the image small
+
+The VM disk is attached with `discard=unmap`. The guest returns free blocks to the host when it runs `fstrim`.
+`01_install-software.sh` enables the weekly `fstrim.timer`. To trim by hand:
+
+    sudo fstrim -av
 
 ## Hot Keys
 

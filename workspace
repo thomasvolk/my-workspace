@@ -2,7 +2,7 @@
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE}")" && pwd)"
 
-IMAGE=$SCRIPT_DIR/ubuntu25.img
+IMAGE=$SCRIPT_DIR/debian.img
 EDK2_CODE=/opt/homebrew/share/qemu/edk2-aarch64-code.fd
 EDK2_VARS=$SCRIPT_DIR/edk2-aarch64-vars.fd
 
@@ -11,10 +11,10 @@ qemu-system-aarch64 \
   -cpu host \
   -smp 4 \
   -m 8G \
-  -drive file=$IMAGE,format=qcow2,if=virtio \
+  -drive file=$IMAGE,format=qcow2,if=virtio,discard=unmap \
   -drive file=$EDK2_CODE,if=pflash,readonly=on,format=raw \
   -drive file=$EDK2_VARS,if=pflash,format=raw \
-  -device virtio-gpu-pci \
+  -device virtio-gpu-pci,xres=1920,yres=1080 \
   -device virtio-keyboard \
   -netdev user,id=net0,hostfwd=tcp::2222-:22 \
   -device virtio-net-pci,netdev=net0 \
@@ -24,4 +24,4 @@ qemu-system-aarch64 \
 	-device qemu-xhci \
 	-device usb-kbd \
   -device usb-mouse \
-	-display cocoa $@
+	-display cocoa,zoom-to-fit=on $@
