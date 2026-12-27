@@ -17,16 +17,6 @@ if [ ! -d $HOME/projects/my-shell ]; then
 fi
 (cd $HOME/projects/my-shell && ./bootstrap.sh)
 
-# install ocaml and opam
-opam init --auto-setup --disable-sandboxing
-
-# define environment
-cat << EOF >> $HOME/.env_local
-export PATH="\$HOME/.opam/default/bin:\$PATH"
-
-eval \$(opam config env)
-EOF
-
 source $HOME/.env
 
 # tmux
@@ -68,5 +58,3 @@ npm config set prefix "$HOME/.local"
 npm install -g @github/copilot-language-server
 npm install -g tree-sitter-cli
 npm i -g bash-language-server
-eval $(opam config env)
-opam install -y ocamlformat-rpc ocamlformat ocaml-lsp-server utop

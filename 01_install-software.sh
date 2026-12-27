@@ -20,7 +20,6 @@ sudo apt install -y \
     pipx \
     nodejs \
     npm \
-    opam \
     guile-3.0 \
     pandoc \
     sc-im \
