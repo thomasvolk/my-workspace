@@ -43,6 +43,25 @@ Alternatively, connect with a common terminal type:
 
     TERM=xterm-256color ssh <username>@localhost -p 2222
 
+### Screen resolution
+
+`workspace` starts the VM with a 1920x1080 virtio-gpu display (`xres`/`yres`) and scales the window to fit (`zoom-to-fit=on`).
+The guest console needs to use that resolution too. Run this once in the VM:
+
+    sudo sed -i 's/^#\?GRUB_GFXMODE=.*/GRUB_GFXMODE=1920x1080/' /etc/default/grub
+    echo 'GRUB_GFXPAYLOAD_LINUX=keep' | sudo tee -a /etc/default/grub
+    sudo sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT="\(.*\)"/GRUB_CMDLINE_LINUX_DEFAULT="\1 video=1920x1080"/' /etc/default/grub
+    sudo update-grub
+    sudo reboot
+
+If the text is too small, run `sudo dpkg-reconfigure console-setup` and choose a larger font.
+To use another resolution, change `xres`/`yres` in `workspace` and the values above.
+
+### Headless mode
+
+`./workspace-headless` starts the VM without a window. Use `./login.sh` to connect.
+Press `ctrl+a x` to stop QEMU.
+
 ## On the guest system
 
 Install ssh server (not needed if `SSH server` was selected in the installer):

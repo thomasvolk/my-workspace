@@ -14,7 +14,7 @@ qemu-system-aarch64 \
   -drive file=$IMAGE,format=qcow2,if=virtio,discard=unmap \
   -drive file=$EDK2_CODE,if=pflash,readonly=on,format=raw \
   -drive file=$EDK2_VARS,if=pflash,format=raw \
-  -device virtio-gpu-pci \
+  -device virtio-gpu-pci,xres=1920,yres=1080 \
   -device virtio-keyboard \
   -netdev user,id=net0,hostfwd=tcp::2222-:22 \
   -device virtio-net-pci,netdev=net0 \
