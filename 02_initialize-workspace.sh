@@ -4,7 +4,7 @@ set -e
 
 mkdir -p $HOME/.bin
 
-mkdir -p $HOME/git
+mkdir -p $HOME/projects
 
 # time sync: the guest clock stops while the host sleeps, so let chrony step it
 sudo apt install -y chrony
@@ -12,10 +12,10 @@ echo 'makestep 1 -1' | sudo tee /etc/chrony/conf.d/makestep.conf
 sudo systemctl restart chrony
 
 # shell
-if [ ! -d $HOME/git/my-shell ]; then
-  (cd $HOME/git && git clone https://github.com/thomasvolk/my-shell.git)
+if [ ! -d $HOME/projects/my-shell ]; then
+  (cd $HOME/projects && git clone https://github.com/thomasvolk/my-shell.git)
 fi
-(cd $HOME/git/my-shell && ./bootstrap.sh)
+(cd $HOME/projects/my-shell && ./bootstrap.sh)
 
 # install ocaml and opam
 opam init --auto-setup --disable-sandboxing
@@ -30,30 +30,30 @@ EOF
 source $HOME/.env
 
 # tmux
-if [ ! -d $HOME/git/my-tmux-config ]; then
-  (cd $HOME/git && git clone https://github.com/thomasvolk/my-tmux-config.git)
+if [ ! -d $HOME/projects/my-tmux-config ]; then
+  (cd $HOME/projects && git clone https://github.com/thomasvolk/my-tmux-config.git)
   if [ -f $HOME/.tmux.conf ]; then
     mv $HOME/.tmux.conf $HOME/.tmux.conf_BAK
   fi
-  ln -s $HOME/git/my-tmux-config/dot_tmux.conf $HOME/.tmux.conf
+  ln -s $HOME/projects/my-tmux-config/dot_tmux.conf $HOME/.tmux.conf
 fi
 
 # emacs
-if [ ! -d $HOME/git/my-emacs-config ]; then
-  (cd $HOME/git && git clone https://github.com/thomasvolk/my-emacs-config.git)
-  (cd $HOME/git/my-emacs-config && make)
+if [ ! -d $HOME/projects/my-emacs-config ]; then
+  (cd $HOME/projects && git clone https://github.com/thomasvolk/my-emacs-config.git)
+  (cd $HOME/projects/my-emacs-config && make)
 fi
 
 # neovim
-if [ ! -d $HOME/git/my-neovim-config ]; then
-  (cd $HOME/git && git clone https://github.com/thomasvolk/my-neovim-config.git)
+if [ ! -d $HOME/projects/my-neovim-config ]; then
+  (cd $HOME/projects && git clone https://github.com/thomasvolk/my-neovim-config.git)
   if [ ! -d $HOME/.config ]; then
     mkdir -p $HOME/.config
   fi
   if [ -d $HOME/.config/nvim ]; then
     mv $HOME/.config/nvim $HOME/.config/nvim_BAK
   fi
-  ln -s $HOME/git/my-neovim-config/nvim $HOME/.config/nvim
+  ln -s $HOME/projects/my-neovim-config/nvim $HOME/.config/nvim
 fi
 
 # software
