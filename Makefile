@@ -4,6 +4,9 @@ EDK2_CODE=/opt/homebrew/share/qemu/edk2-aarch64-code.fd
 IMAGE=debian.img
 IMAGE_SIZE=40G
 EDK2_VARS=edk2-aarch64-vars.fd
+VM_USER?=thomas
+VM_PORT?=2222
+SETUP_FILES=01_install-software.sh 02_initialize-workspace.sh
 
 # Boots the installer ISO. After the installation, start the VM with ./workspace.
 build: $(ISO_IMAGE) $(IMAGE) $(EDK2_VARS)
@@ -26,6 +29,10 @@ $(IMAGE):
 
 $(EDK2_VARS):
 	dd if=/dev/zero conv=sync bs=1m count=64 of=$(EDK2_VARS)
+
+# Copies the setup scripts to the home directory of the VM (client).
+copy-setup:
+	scp -P $(VM_PORT) $(SETUP_FILES) $(VM_USER)@localhost:
 
 clean:
 	rm -f $(IMAGE) $(EDK2_VARS)
