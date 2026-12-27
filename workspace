@@ -24,4 +24,4 @@ qemu-system-aarch64 \
 	-device qemu-xhci \
 	-device usb-kbd \
   -device usb-mouse \
-	-display cocoa $@
+	-display cocoa,zoom-to-fit=on $@
