@@ -64,6 +64,13 @@ Press `ctrl+a x` to stop QEMU.
 
 ## On the guest system
 
+Add your user to the `sudo` group (not needed if the root password was left empty in the installer).
+Log in as root (`su -`) and run:
+
+    usermod -aG sudo <username>
+
+Then log out and in again, so the group change takes effect.
+
 Install ssh server (not needed if `SSH server` was selected in the installer):
 
     sudo apt install openssh-server
