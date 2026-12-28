@@ -9,6 +9,9 @@ mkdir -p $HOME/projects
 # time sync: the guest clock stops while the host sleeps, so let chrony step it
 sudo apt install -y chrony
 echo 'makestep 1 -1' | sudo tee /etc/chrony/conf.d/makestep.conf
+# maxpoll is a source option, not a directive: add it to the pool line so the
+# poll interval is capped at 64s and the clock catches up soon after the host wakes
+sudo sed -i -E '/^pool /{/maxpoll/!s/$/ maxpoll 6/}' /etc/chrony/chrony.conf
 sudo systemctl restart chrony
 
 # shell

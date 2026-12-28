@@ -57,6 +57,9 @@ The guest console needs to use that resolution too. Run this once in the VM:
 If the text is too small, run `sudo dpkg-reconfigure console-setup` and choose a larger font.
 To use another resolution, change `xres`/`yres` in `workspace` and the values above.
 
+`xres`/`yres` only sets the boot-time size. The desktop session can start at a smaller size that follows the QEMU window (for example 640x360).
+If so, pick the resolution in the VM under Settings → Displays (for example 1920x1200). GNOME remembers it.
+
 ### Headless mode
 
 `./workspace-headless` starts the VM without a window. Use `./login.sh` to connect.
@@ -86,6 +89,14 @@ The VM disk is attached with `discard=unmap`. The guest returns free blocks to t
 `01_install-software.sh` enables the weekly `fstrim.timer`. To trim by hand:
 
     sudo fstrim -av
+
+## Clock sync
+
+The guest clock stops while the host sleeps. `02_initialize-workspace.sh` installs chrony with `makestep 1 -1` and adds `maxpoll 6` to the `pool` line in `/etc/chrony/chrony.conf`.
+chrony then steps the clock and polls at most every 64 seconds, so the clock catches up about a minute after the host wakes.
+`./login.sh` also forces a sync on connect. To sync by hand:
+
+    sudo chronyc -a makestep
 
 ## Hot Keys
 
