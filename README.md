@@ -87,6 +87,14 @@ The VM disk is attached with `discard=unmap`. The guest returns free blocks to t
 
     sudo fstrim -av
 
+## Clock sync
+
+The guest clock stops while the host sleeps. `02_initialize-workspace.sh` installs chrony with `makestep 1 -1` and `maxpoll 6`.
+chrony then steps the clock and polls at most every 64 seconds, so the clock catches up about a minute after the host wakes.
+`./login.sh` also forces a sync on connect. To sync by hand:
+
+    sudo chronyc -a makestep
+
 ## Hot Keys
 
 * uncapture mouse cursor: `ctrl + alt + g`

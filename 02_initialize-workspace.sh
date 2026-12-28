@@ -8,7 +8,8 @@ mkdir -p $HOME/projects
 
 # time sync: the guest clock stops while the host sleeps, so let chrony step it
 sudo apt install -y chrony
-echo 'makestep 1 -1' | sudo tee /etc/chrony/conf.d/makestep.conf
+# maxpoll 6 caps the poll interval at 64s, so the clock catches up soon after the host wakes
+printf 'makestep 1 -1\nmaxpoll 6\n' | sudo tee /etc/chrony/conf.d/makestep.conf
 sudo systemctl restart chrony
 
 # shell
