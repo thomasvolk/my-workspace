@@ -14,6 +14,13 @@ echo 'makestep 1 -1' | sudo tee /etc/chrony/conf.d/makestep.conf
 sudo sed -i -E '/^pool /{/maxpoll/!s/$/ maxpoll 6/}' /etc/chrony/chrony.conf
 sudo systemctl restart chrony
 
+# let login.sh restart chrony without a password: a restart drops stale samples and steps the clock
+SUDOERS_TMP=$(mktemp)
+echo "$USER ALL=(root) NOPASSWD: /usr/bin/systemctl restart chrony" > $SUDOERS_TMP
+sudo visudo -c -f $SUDOERS_TMP
+sudo install -m 0440 -o root -g root $SUDOERS_TMP /etc/sudoers.d/chrony-resync
+rm -f $SUDOERS_TMP
+
 # shell
 if [ ! -d $HOME/projects/my-shell ]; then
   (cd $HOME/projects && git clone https://github.com/thomasvolk/my-shell.git)
