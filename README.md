@@ -94,9 +94,11 @@ The VM disk is attached with `discard=unmap`. The guest returns free blocks to t
 
 The guest clock stops while the host sleeps. `02_initialize-workspace.sh` installs chrony with `makestep 1 -1` and adds `maxpoll 6` to the `pool` line in `/etc/chrony/chrony.conf`.
 chrony then steps the clock and polls at most every 64 seconds, so the clock catches up about a minute after the host wakes.
-`./login.sh` also forces a sync on connect. To sync by hand:
+`./login.sh` also restarts chrony on connect. This drops stale samples so chrony steps the clock again.
+The init script adds a sudoers rule (`/etc/sudoers.d/chrony-resync`) so this works without a password.
+To sync by hand:
 
-    sudo chronyc -a makestep
+    sudo systemctl restart chrony
 
 ## Hot Keys
 
