@@ -57,6 +57,9 @@ The guest console needs to use that resolution too. Run this once in the VM:
 If the text is too small, run `sudo dpkg-reconfigure console-setup` and choose a larger font.
 To use another resolution, change `xres`/`yres` in `workspace` and the values above.
 
+`xres`/`yres` only sets the boot-time size. The desktop session can start at a smaller size that follows the QEMU window (for example 640x360).
+If so, pick the resolution in the VM under Settings → Displays (for example 1920x1440). GNOME remembers it.
+
 ### Headless mode
 
 `./workspace-headless` starts the VM without a window. Use `./login.sh` to connect.
